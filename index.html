@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+  <head>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+
+  <body class="h-screen overflow-hidden">
+    <div class="relative w-full h-full">
+      <img
+        src="https://images.unsplash.com/photo-1506744038136-46273834b3fb"
+        class="w-full h-full object-cover"
+      />
+
+    
+      <div
+        class="absolute inset-0 flex items-center justify-center text-white text-center px-10"
+      >
+        <p class="text-3xl md:text-5xl font-light max-w-2xl leading-relaxed">
+          Every dream begins in darkness…<br />
+          until curiosity brings it to light        </p>
+      </div>
+    </div>
+
+    <div id="spotlight"></div>
+
+    <style>
+      #spotlight {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background: rgba(0, 0, 0, 0.97);
+      }
+    </style>
+
+    <script>
+      const spotlight = document.getElementById("spotlight");
+
+      document.addEventListener("mousemove", (e) => {
+        spotlight.style.background = `radial-gradient(circle 160px at ${e.clientX}px ${e.clientY}px,
+                                      transparent 0%,
+                                      rgba(0,0,0,0.97) 65%)`;
+      });
+    </script>
+  </body>
+</html>
